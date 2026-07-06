@@ -1,31 +1,58 @@
 from usecases.batalha.check_hp import checar_vida
 import random
+from utils.limpar_tela import limpar_tela
+
 
 def atacar(meu_personagem, inimigo):
     nome = meu_personagem.get("nome", "Herói")
     meu_ataque = meu_personagem.get("ataque", 0)
     nome_inimigo = inimigo.get("nome", "Inimigo")
-    print(f'{nome} ataca {nome_inimigo}!!')
 
-    # só tenta atacar se o inimigo ainda estiver vivo
+    if not checar_vida(meu_personagem):
+        return
     if not checar_vida(inimigo):
         return
 
-    acerto = random.randint(0,10)
+    print(f'{nome} ataca {nome_inimigo}!!')
+
+    acerto = random.randint(0, 10)
 
     if acerto == 0:
         print(f'{nome} erra o ataque')
-        return
-    elif acerto < 6:
-        dano = meu_ataque - (5 - acerto)
-    elif acerto < 10:
-        dano = meu_ataque + (acerto - 5)
     else:
-        dano = meu_ataque + 7
+        if acerto < 6:
+            dano = max(0, meu_ataque - (5 - acerto))
+        elif acerto < 10:
+            dano = meu_ataque + (acerto - 5)
+        else:
+            dano = meu_ataque + 7
 
-    # aplica dano ao dicionário do inimigo
-    inimigo["vida"] = inimigo.get("vida", 0) - dano
-    if checar_vida(inimigo):
-        print(f'{nome} acerta o ataque! {nome_inimigo} recebe {dano} de dano.')
-        print(f'{nome_inimigo} fica com {inimigo["vida"]} de vida')
-    # se morrer, checar_vida já seta "ativo" e imprime derrota
+        inimigo["vida"] = inimigo.get("vida", 0) - dano
+        if checar_vida(inimigo):
+            print(f'{nome} acerta o ataque! {nome_inimigo} recebe {dano} de dano.')
+            print(f'{nome_inimigo} fica com {inimigo["vida"]} de vida')
+
+    if not checar_vida(inimigo):
+        return
+
+    print(f'{nome_inimigo} contra-ataca!')
+    acerto_inimigo = random.randint(0, 10)
+
+    if acerto_inimigo == 0:
+        print(f'{nome_inimigo} erra o contra-ataque')
+        return
+
+    if acerto_inimigo < 6:
+        dano_inimigo = max(0, inimigo.get("ataque", 0) - (5 - acerto_inimigo))
+    elif acerto_inimigo < 10:
+        dano_inimigo = inimigo.get("ataque", 0) + (acerto_inimigo - 5)
+    else:
+        dano_inimigo = inimigo.get("ataque", 0) + 7
+
+    meu_personagem["vida"] = meu_personagem.get("vida", 0) - dano_inimigo
+    if checar_vida(meu_personagem):
+        print(f'{nome_inimigo} acerta o contra-ataque! {nome} recebe {dano_inimigo} de dano.')
+        print(f'{nome} fica com {meu_personagem["vida"]} de vida')
+
+    input("Pressione Enter para continuar...")
+    limpar_tela()

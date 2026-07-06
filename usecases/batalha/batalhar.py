@@ -2,6 +2,7 @@ from usecases.batalha.pick_enemy import pick_enemy
 from usecases.batalha.menu_batalha import menu_batalha
 from usecases.batalha.atacar import atacar
 from usecases.batalha.check_hp import checar_vida
+from usecases.inventario import mostrar_inventario
 from usecases.retorna_historia import retorna_historia_usecase
 from utils.limpar_tela import limpar_tela
 
@@ -39,7 +40,7 @@ def batalhar(meu_personagem):
                 em_batalha = False
         elif decisao == 2:
             limpar_tela()
-            print("Uso de item ainda não implementado")
+            mostrar_inventario(meu_personagem)
         elif decisao == 3:
             limpar_tela()
             print("Você desistiu da batalha.")

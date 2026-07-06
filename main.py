@@ -7,6 +7,7 @@ from usecases.mostrar_status import mostrar_status_usecase
 from usecases.menu_escolha import menu_escolha_usecase
 from utils.limpar_tela import limpar_tela
 from usecases.batalha.batalhar import batalhar
+from usecases.inventario_exterior import mostrar_inventario_exterior
 # Usar a função `batalhar` importada de `usecases.batalha.batalhar`
 def inicio():
     # Dados dos Oponentes
@@ -39,7 +40,13 @@ def inicio():
         "nome":meu_nome,
         "ataque":meu_ataque,
         "defesa":minha_defesa,
-        "vida":minha_vida
+        "vida":minha_vida,
+        "vida_max":minha_vida,
+        "itens": {
+            "poções": 2,
+            "buff_dano": 1
+        },
+        "buff_ativo": None
     }
     # Loop principal
     while True:
@@ -50,7 +57,8 @@ def inicio():
         elif opcao_menu == 2:
             mostrar_status_usecase(meu_nome, minha_classe, meu_ataque, minha_defesa, minha_vida)
         elif opcao_menu == 3:
-            print("\nInventário vazio por enquanto...")
+            limpar_tela()
+            mostrar_inventario_exterior(meu_personagem)
         elif opcao_menu == 4:
             batalhar(meu_personagem)
         else:

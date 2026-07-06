@@ -6,6 +6,8 @@ from utils.limpar_tela import limpar_tela
 def atacar(meu_personagem, inimigo):
     nome = meu_personagem.get("nome", "Herói")
     meu_ataque = meu_personagem.get("ataque", 0)
+    if meu_personagem.get("buff_ativo") == "dano":
+        meu_ataque = int(meu_ataque * 1.2)
     nome_inimigo = inimigo.get("nome", "Inimigo")
 
     if not checar_vida(meu_personagem):

@@ -6,8 +6,11 @@ from utils.limpar_tela import limpar_tela
 def atacar(meu_personagem, inimigo):
     nome = meu_personagem.get("nome", "Herói")
     meu_ataque = meu_personagem.get("ataque", 0)
-    if meu_personagem.get("buff_ativo") == "dano":
-        meu_ataque = int(meu_ataque * 1.2)
+    if meu_personagem.get("buff_ativo") == "strogonoff":
+        meu_ataque = int(meu_ataque * 1.15)
+    if meu_personagem.get("buff_ativo") == "calculo":
+        meu_personagem["vida_max"] = meu_personagem.get("vida_max", 100) + 20
+        meu_personagem["vida"] = min(meu_personagem.get("vida_max", 100), meu_personagem.get("vida", 0) + 20)
     nome_inimigo = inimigo.get("nome", "Inimigo")
 
     if not checar_vida(meu_personagem):
@@ -18,6 +21,9 @@ def atacar(meu_personagem, inimigo):
     print(f'{nome} ataca {nome_inimigo}!!')
 
     acerto = random.randint(0, 10)
+    critico = False
+    if meu_personagem.get("buff_ativo") == "estatistica":
+        critico = random.random() < 0.2
 
     if acerto == 0:
         print(f'{nome} erra o ataque')
@@ -28,6 +34,15 @@ def atacar(meu_personagem, inimigo):
             dano = meu_ataque + (acerto - 5)
         else:
             dano = meu_ataque + 7
+
+        if critico:
+            dano = int(dano * 1.5)
+            print("CRÍTICO!")
+
+        if meu_personagem.get("buff_ativo") == "cafe" and dano > 0:
+            cura = min(meu_personagem.get("vida_max", 100), meu_personagem.get("vida", 0) + int(dano * 0.3))
+            meu_personagem["vida"] = cura
+            print(f"Café do vivência: você recuperou {int(dano * 0.3)} de vida.")
 
         inimigo["vida"] = inimigo.get("vida", 0) - dano
         if checar_vida(inimigo):

@@ -4,6 +4,7 @@ from unittest.mock import patch
 from usecases.batalha.atacar import atacar
 from usecases.batalha.batalhar import batalhar
 from usecases.batalha.check_hp import checar_vida
+from usecases.inventario_exterior import conceder_item_passivo, perder_item_passivo
 from usecases.retorna_historia import retorna_historia_usecase
 
 
@@ -47,6 +48,21 @@ class BatalhaTests(unittest.TestCase):
         historia = retorna_historia_usecase("Felipe Rolim")
 
         self.assertIn("Felipe Rolim", historia)
+
+    def test_conceder_item_passivo_so_acontece_apos_vitoria(self):
+        personagem = {"nome": "Heroi", "itens": {}, "buff_ativo": None}
+        with patch("usecases.inventario_exterior.random.random", return_value=0.2):
+            conceder_item_passivo(personagem)
+
+        self.assertIn("itens", personagem)
+        self.assertTrue(any(personagem["itens"].values()))
+
+    def test_perder_item_passivo_remove_buff_ativo(self):
+        personagem = {"nome": "Heroi", "buff_ativo": "strogonoff"}
+
+        perder_item_passivo(personagem)
+
+        self.assertIsNone(personagem["buff_ativo"])
 
     def test_batalhar_nao_encerra_apos_atacar_em_novo_inimigo(self):
         meu_personagem = {"nome": "Heroi", "ataque": 20, "defesa": 5, "vida": 40, "vida_max": 100, "ativo": 0}

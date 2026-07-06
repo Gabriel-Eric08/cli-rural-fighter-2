@@ -3,6 +3,7 @@ from usecases.batalha.menu_batalha import menu_batalha
 from usecases.batalha.atacar import atacar
 from usecases.batalha.check_hp import checar_vida
 from usecases.inventario import mostrar_inventario
+from usecases.inventario_exterior import conceder_item_passivo, perder_item_passivo
 from usecases.retorna_historia import retorna_historia_usecase
 from utils.limpar_tela import limpar_tela
 
@@ -24,10 +25,12 @@ def batalhar(meu_personagem):
     while em_batalha:
         if not checar_vida(meu_personagem):
             print("Você foi derrotado.")
+            perder_item_passivo(meu_personagem)
             meu_personagem["vida"] = meu_personagem.get("vida_max", 100)
             break
         if not checar_vida(inimigo):
             print("Você venceu a batalha!")
+            conceder_item_passivo(meu_personagem)
             meu_personagem["vida"] = meu_personagem.get("vida_max", 100)
             break
 

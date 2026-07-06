@@ -43,8 +43,7 @@ def inicio():
         "vida":minha_vida,
         "vida_max":minha_vida,
         "itens": {
-            "poções": 2,
-            "buff_dano": 1
+            "poções": 2
         },
         "buff_ativo": None
     }
